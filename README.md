@@ -5,32 +5,25 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/banner-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Christian Deluca, Applied AI and Software Engineering">
+  <img src="assets/banner-light.svg" width="100%" alt="Christian Deluca, Applied AI and Software Engineering. MSc Human-Centered AI at DTU, Student Assistant at CBS.">
 </picture>
 
-I'm a master's student in Human-Centered AI at DTU, based in Copenhagen. I also work as a student assistant at Copenhagen Business School. My bachelor's degree is in Artificial Intelligence and Data Analytics. I like building applied AI systems, mostly computer vision and backend work.
+> I try to make humans and computers understand each other.
 
-### Stack
+### Tech Stack
 
-**Languages & data**<br>
-![Python](assets/stack/python.svg) ![SQL](assets/stack/sql.svg) ![NumPy](assets/stack/numpy.svg) ![pandas](assets/stack/pandas.svg)
+**Languages**<br>
+![Python](assets/stack/python.svg) ![SQL](assets/stack/sql.svg)
 
-**AI & vision**<br>
-![PyTorch](assets/stack/pytorch.svg) ![OpenCV](assets/stack/opencv.svg) ![YOLO](assets/stack/yolo.svg)
+**AI, ML & Computer Vision**<br>
+![PyTorch](assets/stack/pytorch.svg) ![OpenCV](assets/stack/opencv.svg)
 
-**Backend & infra**<br>
-![FastAPI](assets/stack/fastapi.svg) ![PostgreSQL](assets/stack/postgresql.svg) ![Docker](assets/stack/docker.svg)
+**Backend & Data**<br>
+![FastAPI](assets/stack/fastapi.svg) ![PostgreSQL](assets/stack/postgresql.svg) ![NumPy](assets/stack/numpy.svg) ![pandas](assets/stack/pandas.svg)
 
-**Tools**<br>
-![Git](assets/stack/git.svg) ![GitHub](assets/stack/github.svg) ![pytest](assets/stack/pytest.svg) ![Ruff](assets/stack/ruff.svg) ![uv](assets/stack/uv.svg)
+**Cloud & DevOps**<br>
+![AWS](assets/stack/aws.svg) ![Docker](assets/stack/docker.svg) ![Git](assets/stack/git.svg) ![GitHub](assets/stack/github.svg) ![GitHub Actions](assets/stack/githubactions.svg)
 
-<sub>Exploring: GitHub Actions, Azure, LLM APIs and AI agents.</sub>
-
-### Projects
-
-- **TickRadar:** real-time market surveillance and anomaly detection.
-- **AERIS:** computer vision for industrial drone perception.
-
-<sub>Both are personal projects in development. The code is not public yet.</sub>
+<sub>Currently exploring AI agents and LLM APIs.</sub>
 
 <!-- Contact links go here once verified. -->

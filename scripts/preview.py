@@ -52,6 +52,9 @@ def render_local(md: str) -> str:
             head = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
             body = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[2:])
             out.append(f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>")
+        elif first.startswith(">"):
+            quote = " ".join(ln.lstrip("> ").strip() for ln in lines)
+            out.append(f"<blockquote><p>{inline(quote)}</p></blockquote>")
         elif first.startswith("- "):
             out.append("<ul>" + "".join(f"<li>{inline(ln[2:])}</li>" for ln in lines) + "</ul>")
         else:
@@ -105,6 +108,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,B
 .markdown-body table{border-collapse:collapse;display:block;width:max-content;max-width:100%;overflow:auto}
 .markdown-body th,.markdown-body td{border:1px solid var(--border);padding:6px 13px}
 .markdown-body th{font-weight:600}
+.markdown-body blockquote{margin:0 0 16px;padding:0 1em;color:var(--muted);border-left:.25em solid var(--border)}
+.markdown-body blockquote p{margin:0}
 .markdown-body sub{font-size:75%;line-height:0;vertical-align:baseline;position:relative;bottom:-.25em}
 .markdown-body a{color:var(--link);text-decoration:none}
 .markdown-body code{background:var(--code);padding:.2em .4em;border-radius:6px;font-size:85%}

@@ -20,7 +20,8 @@ NS = "{http://www.w3.org/2000/svg}"
 MAX_KB = 64
 README_WIDTH = 830           # typical rendered width of a profile README on desktop
 BANNER_HEIGHT = (160, 210)   # rendered height range at that width
-MAX_WORDS = 200              # visible README words
+MAX_WORDS = 120              # visible README words
+SIGNATURE = "I try to make humans and computers understand each other."
 # Project sheets are illustrations and must say so on the image.
 DISCLAIMERS = {"tickradar": "SYNTHETIC DATA", "aeris": "NOT MODEL OUTPUT"}
 FORBIDDEN_IN_README = ["cyclesense", "rift", "lorem", "todo", "your-", "example.com"]
@@ -85,7 +86,8 @@ def check_banner(path: Path, root: ET.Element) -> None:
     if not low <= shown <= high:
         fail(f"{name}: renders {shown:.0f}px tall, expected {low} to {high}px")
     text = path.read_text(encoding="utf-8")
-    for needed in ("Christian Deluca", "Applied AI &amp; Software Engineering"):
+    for needed in ("Christian Deluca", "Applied AI &amp; Software Engineering",
+                   "MSc Human-Centered AI @ DTU", "Student Assistant @ CBS"):
         if needed not in text:
             fail(f"{name}: missing text '{needed}'")
 
@@ -113,6 +115,8 @@ def check_readme() -> None:
             fail("README: <picture> without both theme sources")
 
     lowered = visible.lower()
+    if SIGNATURE not in visible:
+        fail(f"README: missing the signature sentence '{SIGNATURE}'")
     for word in FORBIDDEN_IN_README:
         if re.search(rf"\b{re.escape(word)}", lowered):
             fail(f"README: contains '{word}' in visible content")

@@ -10,7 +10,7 @@ One strong element, the animated banner. Everything else is plain Markdown.
 - **Two layouts.** A wide banner (900 x 200, about 180 px tall on desktop) and a compact one for phones (480 x 220), so the type stays large on small screens. The README picks one with `<picture>` media queries.
 - **Motion.** CSS only, slow, no flashing. The ribbon drifts one wavelength and loops without a seam. A few light pulses travel along single lines, a few particles twinkle, and the text fades in once. With reduced motion the banner is a still image.
 - **Type.** System font stack, bold name. GitHub blocks web fonts inside SVGs, so exact glyph shapes depend on the viewer's OS. The text is stretched to a fixed width, so the layout stays the same.
-- **Stack badges.** Downloaded once from shields.io (logos from Simple Icons) and stored in `assets/stack/`. The README does not call any external service.
+- **Stack badges.** Brand-coloured shields.io badges (logos from Simple Icons), downloaded once and stored in `assets/stack/`. The README does not call any external service. AWS has no logo in current Simple Icons, so its logo comes from an older release.
 
 ## Files
 
@@ -40,7 +40,7 @@ python scripts/preview.py          # then: python -m http.server 8000
 
 Only the Python standard library is needed. In the preview, the Dark/Light and Mobile buttons are preview-only. On GitHub the theme follows the visitor's settings, and the phone banner is chosen by viewport width (600 px or less).
 
-`validate.py` checks that SVGs are valid and safe, the light and dark pairs exist, the banner is 160 to 210 px tall at README width, all paths exist, images have alt text, there are no external links, no em dashes, no more than 200 visible words, and that CycleSense and RIFT are not in the README.
+`validate.py` checks that SVGs are valid and safe, the light and dark pairs exist, the banner is 160 to 210 px tall at README width, all paths exist, images have alt text, there are no external links, no em dashes, no more than 120 visible words, the signature sentence is present, and that CycleSense and RIFT are not in the README.
 
 ## Project sheets
 
@@ -50,10 +50,10 @@ Only the Python standard library is needed. In the preview, the Dark/Light and M
 
 | Change | Where |
 | :-- | :-- |
-| Text on the banner | `scripts/banner.py` (`Christian Deluca`, tagline), then rebuild. Keep `validate.py` in sync. |
+| Text on the banner | `scripts/banner.py` (name, tagline and the subtitle line in `LAYOUTS`), then rebuild. Keep `validate.py` in sync. |
 | Add or remove a stack badge | Edit `BADGES` in `scripts/fetch_stack_badges.py`, run it, then edit the README. |
 | Add a contact link | Replace the comment at the end of `README.md`. Add the URL to the allowed links in `validate.py`. |
-| Link a project once its repository is public | Link the name in the Projects list and drop "The code is not public yet." |
+| Show the projects again | The profile relies on pinned repositories. If you want text, keep it to one line per project and link only public repositories. |
 | Add CycleSense | See `docs/drafts/cyclesense.md`. Remove `cyclesense` from `FORBIDDEN_IN_README` in `validate.py`. |
 
 ## GitHub limits
@@ -68,6 +68,6 @@ Only the Python standard library is needed. In the preview, the Dark/Light and M
 ## Still missing
 
 - Verified contact links (LinkedIn, email, website).
-- Public repository links for TickRadar and AERIS.
+- Public repository links for TickRadar and AERIS (pin them on GitHub).
 - CycleSense: attribution, your contribution, repository link.
-- Your check that the stack matches what you actually use.
+- Your check of the stack, and of the "Currently exploring" line.

@@ -20,13 +20,13 @@ THEMES = {
         "bg": ("#060A18", "#0A1230", "#101C4A"), "edge": "#6F8CFF", "edge_op": ".22",
         "glow1": "#3D6BFF", "glow1_op": ".34", "glow2": "#8A63FF", "glow2_op": ".26",
         "ramp": ("#5BD8FF", "#4E7DFF", "#9B7BFF"), "line_w": 1.25,
-        "name": "#FFFFFF", "tag": "#AFC0E8", "dot": "#5BD8FF", "pulse": "#FFFFFF", "dust": "#BFD4FF",
+        "name": "#FFFFFF", "tag": "#AFC0E8", "sub": "#8CA0CC", "dot": "#5BD8FF", "pulse": "#FFFFFF", "dust": "#BFD4FF",
     },
     "light": {
         "bg": ("#FFFFFF", "#F0F4FF", "#E3EBFF"), "edge": "#2F5BFF", "edge_op": ".18",
         "glow1": "#7FA2FF", "glow1_op": ".30", "glow2": "#B49CFF", "glow2_op": ".28",
         "ramp": ("#0A9BD6", "#1B55F0", "#7A4DFF"), "line_w": 1.25,
-        "name": "#0A1130", "tag": "#3A4E85", "dot": "#1B55F0", "pulse": "#1B55F0", "dust": "#4C6DE0",
+        "name": "#0A1130", "tag": "#3A4E85", "sub": "#52669A", "dot": "#1B55F0", "pulse": "#1B55F0", "dust": "#4C6DE0",
     },
 }
 
@@ -34,12 +34,14 @@ LAYOUTS = {
     "wide": dict(
         w=900, h=200, lam=600, cy=100, drift=10, amp=(66, 38), fade=(420, 900, .42),
         glow1=(720, 95, 330), glow2=(880, 10, 240), dust=(470, 880, 26, 176),
-        bar=(56, 46), name=(56, 106, 56, 470), dot=(60, 140), tag=(73, 147, 22, 372),
+        bar=(56, 36), name=(56, 90, 56, 470), dot=(60, 122), tag=(73, 129, 22, 372),
+        sub=(56, 160, 15, ["MSc Human-Centered AI @ DTU | Student Assistant @ CBS"]),
     ),
     "narrow": dict(
-        w=480, h=220, lam=480, cy=178, drift=6, amp=(30, 18), fade=(0, 480, .2),
-        glow1=(330, 215, 300), glow2=(470, 20, 220), dust=(20, 460, 136, 208),
-        bar=(36, 34), name=(36, 90, 46, 380), dot=(40, 126), tag=(52, 133, 19, 300),
+        w=480, h=250, lam=480, cy=214, drift=5, amp=(26, 15), fade=(0, 480, .2),
+        glow1=(330, 245, 300), glow2=(470, 20, 220), dust=(20, 460, 188, 242),
+        bar=(36, 28), name=(36, 80, 46, 380), dot=(40, 111), tag=(52, 118, 19, 300),
+        sub=(36, 146, 16, ["MSc Human-Centered AI @ DTU", "Student Assistant @ CBS"]),
     ),
 }
 FONT = ("'Inter','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI Variable Display',"
@@ -134,19 +136,24 @@ def build(t: dict, layout: str = "wide") -> str:
     nx, ny, nsize, nlen = L["name"]
     ox, oy = L["dot"]
     tx, ty, tsize, tlen = L["tag"]
+    sx, sy, ssize, slines = L["sub"]
+    sub = "".join(
+        f'<text x="{sx}" y="{sy + k * round(ssize * 1.45)}" class="sub" fill="{t["sub"]}" style="font-size:{ssize}px" '
+        f'textLength="{round(len(line) * ssize * 0.52)}" lengthAdjust="spacingAndGlyphs">{line}</text>'
+        for k, line in enumerate(slines))
     body.append(
         f'<g class="rise"><rect x="{bx}" y="{by}" width="44" height="3" rx="1.5" fill="url(#bar)"/>'
         f'<text x="{nx}" y="{ny}" class="name" fill="{t["name"]}" style="font-size:{nsize}px" textLength="{nlen}" '
         f'lengthAdjust="spacingAndGlyphs">Christian Deluca</text></g>'
         f'<g class="rise2"><circle cx="{ox}" cy="{oy}" r="3.2" fill="{t["dot"]}"/>'
         f'<text x="{tx}" y="{ty}" class="tag" fill="{t["tag"]}" style="font-size:{tsize}px" textLength="{tlen}" '
-        f'lengthAdjust="spacingAndGlyphs">Applied AI &amp; Software Engineering</text></g></g>'
+        f'lengthAdjust="spacingAndGlyphs">Applied AI &amp; Software Engineering</text>{sub}</g></g>'
     )
     body.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="13.5" fill="none" '
                 f'stroke="{t["edge"]}" stroke-opacity="{t["edge_op"]}"/>')
 
     css = (
-        f".name{{font-family:{FONT};font-weight:700;letter-spacing:-.02em}}.tag{{font-family:{FONT};font-weight:500}}"
+        f".name{{font-family:{FONT};font-weight:700;letter-spacing:-.02em}}.tag{{font-family:{FONT};font-weight:500}}.sub{{font-family:{FONT};font-weight:500;letter-spacing:.01em}}"
         ".drift1{animation:drift 30s linear infinite}.drift2{animation:drift 46s linear infinite}"
         f"@keyframes drift{{to{{transform:translateX({lam}px)}}}}"
         ".pulse{animation:run 12s linear infinite}@keyframes run{to{stroke-dashoffset:-100}}"
@@ -158,7 +165,8 @@ def build(t: dict, layout: str = "wide") -> str:
         "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
     title = "Christian Deluca, Applied AI &amp; Software Engineering"
-    desc = "Banner with the name Christian Deluca and the line Applied AI and Software Engineering, over slowly flowing lines of light."
+    desc = ("Banner with the name Christian Deluca, the line Applied AI and Software Engineering, and the subtitle "
+            "MSc Human-Centered AI at DTU, Student Assistant at CBS, over slowly flowing lines of light.")
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         f'role="img" aria-labelledby="t d">\n<title id="t">{title}</title>\n'
