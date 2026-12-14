@@ -31,6 +31,7 @@ def inline(s: str) -> str:
     s = re.sub(r"`([^`]+)`", lambda m: f"<code>{html.escape(m.group(1))}</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*(?!\*)(.+?)\*", r"<em>\1</em>", s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1">', s)
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
 
 
@@ -92,8 +93,12 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,B
 .bar button[aria-pressed=true]{border-color:var(--link);color:var(--link)}
 .bar span{margin-left:auto}
 .wrap{max-width:var(--w,896px);margin:24px auto;padding:0 16px}
-.markdown-body{border:1px solid var(--border);border-radius:6px;padding:24px}
-.markdown-body img{max-width:100%;box-sizing:content-box}
+.card{border:1px solid var(--border);border-radius:6px}
+.card-head{padding:10px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--muted)}
+.markdown-body{padding:var(--pad,24px)}
+.markdown-body img{max-width:100%;vertical-align:middle}
+.markdown-body picture{display:block;margin:0 0 16px}
+.markdown-body picture img{display:block}
 .markdown-body h3{font-size:1.25em;font-weight:600;margin:24px 0 16px;line-height:1.25}
 .markdown-body p,.markdown-body ul,.markdown-body table{margin:0 0 16px}
 .markdown-body ul{padding-left:2em}
@@ -113,17 +118,22 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,B
   <button data-width="896px">Desktop</button><button data-width="390px">Mobile 390</button>
   <span>__SOURCE__ · toggles are preview-only; GitHub follows the viewer's OS/browser theme</span>
 </div>
-<div class="wrap"><article class="markdown-body">
+<div class="wrap"><div class="card"><div class="card-head">Chri1607 / README.md</div><article class="markdown-body">
 __BODY__
-</article></div>
+</article></div></div>
 <script>
 const root=document.documentElement;
-function theme(t){root.dataset.theme=t;
-  document.querySelectorAll('picture source').forEach(s=>{
-    const m=s.dataset.media||s.media; s.dataset.media=m;
-    s.media=m.includes(t)?'all':'not all';});
+let mode={theme:'dark',mobile:false};
+// Mirror <picture> source selection: each media query is "all" or "not all" for the chosen theme and width.
+function sources(){document.querySelectorAll('picture source').forEach(s=>{
+  const m=s.dataset.media||s.media; s.dataset.media=m;
+  const ok=m.split(/\\s+and\\s+/).every(p=>p.includes('prefers-color-scheme')?p.includes(mode.theme):
+    p.includes('max-width')?mode.mobile:true);
+  s.media=ok?'all':'not all';});}
+function theme(t){root.dataset.theme=mode.theme=t;sources();
   document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===t));}
-function width(w){document.querySelector('.wrap').style.setProperty('--w',w);
+function width(w){const wrap=document.querySelector('.wrap');wrap.style.setProperty('--w',w);
+  mode.mobile=parseInt(w)<600;wrap.style.setProperty('--pad',mode.mobile?'16px':'24px');sources();
   document.querySelectorAll('[data-width]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.width===w));}
 document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>theme(b.dataset.themeSet));
 document.querySelectorAll('[data-width]').forEach(b=>b.onclick=()=>width(b.dataset.width));

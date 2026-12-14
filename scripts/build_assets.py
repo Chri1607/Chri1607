@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Build every SVG in assets/ for both themes.
+"""Build the SVG assets.
 
     python scripts/build_assets.py
 
-Standard library only. Output is deterministic (seeded), so rebuilding produces
-clean diffs. Edit content in scripts/sheets/*.py, never the generated SVGs.
+assets/banner-{dark,light}.svg         the profile banner (used by README.md)
+assets/banner-mobile-{dark,light}.svg  compact layout for phones (same design, larger type)
+assets/projects/<name>-<theme>.svg  TickRadar and AERIS sheets, kept for the future project READMEs
+
+Standard library only. Output is deterministic. Edit the generators, never the SVGs.
 """
 from __future__ import annotations
 
@@ -13,28 +16,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sheets import aeris, hero, tickradar, toolkit  # noqa: E402
-from sheets.common import THEMES  # noqa: E402
+import banner  # noqa: E402
+from sheets import aeris, tickradar  # noqa: E402
+from sheets.common import THEMES as SHEET_THEMES  # noqa: E402
 
-OUT = Path(__file__).resolve().parent.parent / "assets"
-ASSETS = {
-    "hero": hero.build,
-    "tickradar": tickradar.build,
-    "aeris": aeris.build,
-    "toolkit": toolkit.build,
-    "footer": toolkit.build_footer,
-    "rule": toolkit.build_rule,
-}
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
+
+def write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8", newline="\n")
+    print(f"{path.relative_to(ASSETS.parent)}  {path.stat().st_size / 1024:5.1f} KB")
 
 
 def main() -> None:
-    OUT.mkdir(exist_ok=True)
-    for name, build in ASSETS.items():
-        for theme, palette in THEMES.items():
-            path = OUT / f"{name}-{theme}.svg"
-            path.write_text(build(palette), encoding="utf-8", newline="\n")
-            print(f"{path.relative_to(OUT.parent)}  {path.stat().st_size / 1024:6.1f} KB")
-    print("tickradar flags (index, z):", tickradar.flags_report())
+    for theme, palette in banner.THEMES.items():
+        write(ASSETS / f"banner-{theme}.svg", banner.build(palette))
+        write(ASSETS / f"banner-mobile-{theme}.svg", banner.build(palette, "narrow"))
+    for name, module in (("tickradar", tickradar), ("aeris", aeris)):
+        for theme, palette in SHEET_THEMES.items():
+            write(ASSETS / "projects" / f"{name}-{theme}.svg", module.build(palette))
 
 
 if __name__ == "__main__":

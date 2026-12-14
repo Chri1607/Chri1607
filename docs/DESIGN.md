@@ -1,124 +1,73 @@
-# Design notes
+# Profile notes
 
-Internal documentation for the profile. GitHub shows only `README.md` on the profile page.
+Short notes for maintaining the profile. GitHub only shows `README.md`.
 
-## Concept: a drawing set with live instruments
+## Design
 
-The profile is presented as an **engineering drawing set**. Each section is a numbered sheet with drawing-zone ticks, a title block and a revision stamp. The live parts sit inside that frame: streaming signals, detections and pipeline flow.
+One strong element, the animated banner. Everything else is plain Markdown.
 
-The format does three jobs:
+- **Banner.** Deep navy with a slowly flowing ribbon of fine lines. The palette is navy, white, electric blue, with cyan and violet accents. A light version uses white and soft blue.
+- **Two layouts.** A wide banner (900 x 200, about 180 px tall on desktop) and a compact one for phones (480 x 220), so the type stays large on small screens. The README picks one with `<picture>` media queries.
+- **Motion.** CSS only, slow, no flashing. The ribbon drifts one wavelength and loops without a seam. A few light pulses travel along single lines, a few particles twinkle, and the text fades in once. With reduced motion the banner is a still image.
+- **Type.** System font stack, bold name. GitHub blocks web fonts inside SVGs, so exact glyph shapes depend on the viewer's OS. The text is stretched to a fixed width, so the layout stays the same.
+- **Stack badges.** Downloaded once from shields.io (logos from Simple Icons) and stored in `assets/stack/`. The README does not call any external service.
 
-1. **Identity.** The name is plotted rather than typeset, in a custom monoline alphabet drawn on a 100-unit grid. The same lettering titles every sheet, and the `CD` monogram (a D whose counter holds a rotating C, read as both lens and radar sweep) closes the set.
-2. **Honesty.** Engineering title blocks already have fields for this. `DATA: synthetic · illustrative`, `SCENE: conceptual · not model output` and `SCALE: NTS` (not to scale) state plainly what each figure is, as part of the design rather than a footnote.
-3. **Maintainability.** A sheet is a slot. When a project produces real output, it replaces the illustrative figure inside the same frame.
-
-### Alternatives considered
-
-| Concept | Strength | Why it was not chosen |
-| :-- | :-- | :-- |
-| Control-room dashboard (dense HUD panels, live counters) | Immediate visual impact | Reads as a fictional company and suggests a maturity the projects do not have yet. Most HUD dashboards also look alike. |
-| Generative identity (flow fields and particle portraits derived from the name) | Original and beautiful | Says little about engineering, so a recruiter can't decode it in ten seconds. |
-| **Drawing set with live instruments** (chosen) | Precise, Scandinavian-restrained and honest by construction. It also scales as projects mature. | — |
-
-The chosen direction borrows one idea from the generative concept: the hero band, where noisy samples pass a validation gate, settle onto a modelled signal and route through a service graph. In one image, it summarises the theme of both projects: raw signal to running system.
-
-## Visual system
-
-| Token | Dark | Light | Use |
-| :-- | :-- | :-- | :-- |
-| `bg` | `#0B0E13` | `#F7F5F0` | Sheet ground. Light mode is warm drafting paper, not pure white. |
-| `ink` | `#ECE9E2` | `#15181D` | Lettering, primary strokes and text |
-| `mute` | `#959CA7` | `#565C66` | Secondary text (≥ 4.5:1 contrast on `bg`) |
-| `faint` | `#5E6672` | `#878C94` | Decorative micro-labels only (about 3:1) |
-| `sig` | `#9CC6E6` | `#285A86` | Data and model layer: streams, envelopes, detections |
-| `acc` | `#FF5C1F` | `#B83C0A` | Attention only: anomalies, candidates, status, disclaimers (≥ 4.5:1 on sheet and panel) |
-
-- **Type.** The name and sheet titles use custom monoline lettering (vector paths). Labels use the system monospace stack, and prose uses the system sans stack. Web fonts are impossible: GitHub's SVG CSP blocks them.
-- **Motion rules.** Motion must explain something: data flowing, a cursor tracking, a scan revealing. Loops are slow (9–64 s), nothing flashes, and draw-in animations run once.
-- **Static fallback.** Every animated element's un-animated state is the finished drawing. `prefers-reduced-motion: reduce` disables all animation and leaves a complete, intentional sheet.
-- **Theme.** Each asset exists as `*-dark.svg` and `*-light.svg`, and the README chooses between them with `<picture>` and `prefers-color-scheme`. Every sheet paints its own background, so a mismatched theme still renders legibly.
-
-## What GitHub supports, and how the assets use it
-
-Verified against GitHub's response headers and its Markdown API (`python scripts/preview.py --github`):
-
-- Repository SVGs are served with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`. Inline `<style>`, CSS keyframes and SMIL work. Scripts, web fonts, external images and `@import` do not.
-- SVGs embedded with `<img>` never run JavaScript and are not interactive, so hover states and links inside them do nothing.
-- The Markdown sanitizer keeps `<picture>`, `<source media>`, `<img width alt>`, `<sub>`, `<b>`, `<br>` and tables, and strips `style` attributes from README HTML.
-
-Known limitations and uncertainties:
-
-- **System fonts vary by OS.** Mono and sans labels render in SF Mono or SF Pro on macOS, Consolas or Segoe UI on Windows, and DejaVu or Liberation on Linux. Layouts leave room for wider fonts, but small shifts are expected. The lettering is pure geometry and identical everywhere.
-- **GitHub Mobile.** Support for `<picture>` source switching is not guaranteed; the app may show the light fallback in every theme. Because every sheet paints its own background, this stays legible.
-- **Safari.** `pathLength`-based draw-in animations and CSS transforms on SVG elements are supported in current Safari but were not tested here. Only Chromium was available.
-- **Animation restarts.** Animations restart whenever an image is re-fetched (theme change, reload). GitHub may also cache images through its CDN for a while after a push.
-- **Small screens.** At about 390 px wide, sheet micro-labels become decorative. Every fact they carry is also in the README text or alt text.
-
-## Repository structure
+## Files
 
 ```text
-README.md                  Profile (rendered by GitHub)
-assets/                    Generated SVGs, one dark and one light variant each. Do not edit by hand
-scripts/build_assets.py    Builds every asset
-scripts/sheets/common.py   Palette, lettering, monogram, frame, title block
-scripts/sheets/hero.py     Sheet 00: name and signal → structure → system band
-scripts/sheets/tickradar.py  Sheet 01: pipeline, synthetic stream, event log
-scripts/sheets/aeris.py    Sheet 02: conceptual drone view and perception pipeline
-scripts/sheets/toolkit.py  Sheet 03 toolkit data (TOOLKIT), footer and rule
-scripts/validate.py        Static checks (run before every commit)
-scripts/preview.py         Builds preview/index.html (git-ignored)
-docs/drafts/cyclesense.md  Unpublished project section
+README.md                       The profile
+assets/banner-{dark,light}.svg         Wide banner
+assets/banner-mobile-{dark,light}.svg  Phone banner
+assets/stack/*.svg              Stack badges (downloaded, committed)
+assets/projects/                TickRadar and AERIS sheets, unused for now
+scripts/banner.py               Banner generator
+scripts/build_assets.py         Builds the banners and the project sheets
+scripts/fetch_stack_badges.py   Downloads the badges (run only to change them)
+scripts/validate.py             Checks (run before every commit)
+scripts/preview.py              Builds preview/index.html (git-ignored)
+scripts/sheets/                 Generators for the project sheets
+docs/drafts/cyclesense.md       Unpublished project text
 ```
 
 ## Workflow
 
 ```powershell
-python scripts/build_assets.py      # regenerate assets/ (deterministic, so diffs stay clean)
-python scripts/validate.py          # SVG safety, references, alt text, disclaimers
-python scripts/preview.py           # or --github for GitHub's own renderer
-python -m http.server 8000          # then open http://localhost:8000/preview/
+python scripts/build_assets.py     # banners and project sheets
+python scripts/validate.py         # must print OK
+python scripts/preview.py          # then: python -m http.server 8000
+                                   # open http://localhost:8000/preview/
 ```
 
-Only the Python 3.10+ standard library is required. The preview toolbar's theme and width toggles are **preview-only**. On GitHub, the theme comes from the viewer's settings.
+Only the Python standard library is needed. In the preview, the Dark/Light and Mobile buttons are preview-only. On GitHub the theme follows the visitor's settings, and the phone banner is chosen by viewport width (600 px or less).
 
-`validate.py` enforces a number of rules. Illustrative sheets must contain a visible disclaimer. The README must not contain unpublished or excluded project names, placeholder text or unverified external links. Every non-decorative image needs alt text, and every SVG must have a title, a description and a reduced-motion fallback.
+`validate.py` checks that SVGs are valid and safe, the light and dark pairs exist, the banner is 160 to 210 px tall at README width, all paths exist, images have alt text, there are no external links, no em dashes, no more than 200 visible words, and that CycleSense and RIFT are not in the README.
 
-## Replacing illustrations with real output
+## Project sheets
 
-The sheets are built so that real material can drop in without a redesign.
+`assets/projects/` holds the TickRadar and AERIS sheets from the first version. They are labelled `SYNTHETIC DATA` and `NOT MODEL OUTPUT`, and are meant for the READMEs of those repositories once they are public. Copy the SVGs there, or rebuild them from `scripts/sheets/`. Their styling (drawing-sheet look) is separate from the profile and can be restyled. Replace the synthetic content with real output when it exists.
 
-| When this exists | Do this |
+## Changing the content
+
+| Change | Where |
 | :-- | :-- |
-| A public repository | Link the project heading in the README (e.g. `### 01 — [TickRadar](https://github.com/Chri1607/…)`) and remove "the repository is not public yet". Add the URL to the allow-list in `validate.py`. |
-| Real TickRadar data or screenshots | Replace `_series()` in `tickradar.py` with exported real values (keep the causal rolling z-score so flags stay computed), or put a screenshot below the sheet. Change the title-block `DATA` cell from `synthetic · illustrative` to the real source, and update `DISCLAIMERS` in `validate.py`. |
-| Real AERIS detections | Put an exported frame, or a short optimised GIF or MP4 link, under the sheet. Change `SCENE` to describe the real data and model version. Never present the line drawing as output. |
-| Tests, benchmarks or verified metrics | Add one line under the project's status, stating what was measured, on which data and at which commit. Avoid progress bars. |
-| Architecture diagrams or a case study | Link them from the project paragraph. A new sheet can reuse `frame`, `sheet_header` and `title_block` from `common.py`. |
-| A changed skill level | Edit `TOOLKIT` in `toolkit.py`. The README alt text must match `toolkit.describe()`. |
+| Text on the banner | `scripts/banner.py` (`Christian Deluca`, tagline), then rebuild. Keep `validate.py` in sync. |
+| Add or remove a stack badge | Edit `BADGES` in `scripts/fetch_stack_badges.py`, run it, then edit the README. |
+| Add a contact link | Replace the comment at the end of `README.md`. Add the URL to the allowed links in `validate.py`. |
+| Link a project once its repository is public | Link the name in the Projects list and drop "The code is not public yet." |
+| Add CycleSense | See `docs/drafts/cyclesense.md`. Remove `cyclesense` from `FORBIDDEN_IN_README` in `validate.py`. |
 
-After any change, bump `REV` in `common.py`, rebuild, validate and preview.
+## GitHub limits
 
-## Adding CycleSense Copenhagen later
+- Repository SVGs are served with a strict CSP. Inline CSS animation works. Scripts, web fonts and external resources do not.
+- SVGs inside `<img>` are not interactive.
+- Animations restart when an image is reloaded. GitHub may cache images for a while after a push.
+- Mobile app: `<picture>` source selection is not guaranteed. The fallback image is the light wide banner.
+- Safari and Firefox were not tested. Only Chrome was available.
+- The badges embed their logos as data URIs. This works inside `<img>`, not when an SVG is opened directly.
 
-The draft lives in [`drafts/cyclesense.md`](drafts/cyclesense.md). It is intentionally absent from the README, and `validate.py` fails if the name appears there. When attribution, your individual contribution and the repository link are confirmed:
+## Still missing
 
-1. Remove `cyclesense` from `FORBIDDEN_IN_README` in `validate.py`.
-2. Paste the section after AERIS, as a secondary project with a smaller heading and no sheet.
-3. Optional: if it deserves a sheet, add `scripts/sheets/cyclesense.py`, register it in `build_assets.py` and increase `SHEET_COUNT`.
-
-## Personal information still missing
-
-- Verified contact links (LinkedIn, email, personal site). A commented slot is ready near the end of `README.md`.
-- Confirmation of the toolkit classification in `TOOLKIT`. The defaults are conservative guesses.
-- Public repository links for TickRadar and AERIS, when they are ready.
-- CycleSense attribution, your contribution and the repository link.
-
-## Manual review checklist
-
-- [ ] Every factual statement is accurate: degree names, DTU, CBS role and BSc title.
-- [ ] Toolkit status matches reality. Edit `TOOLKIT`, rebuild, and update the README alt text.
-- [ ] The project paragraphs describe intent, not completed features.
-- [ ] `python scripts/validate.py` passes.
-- [ ] The preview looks right in dark, light and Mobile 390 modes.
-- [ ] After pushing, check github.com/Chri1607 in both GitHub themes and on a phone.
-- [ ] No contact links appear until they are verified.
+- Verified contact links (LinkedIn, email, website).
+- Public repository links for TickRadar and AERIS.
+- CycleSense: attribution, your contribution, repository link.
+- Your check that the stack matches what you actually use.
