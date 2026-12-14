@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 128" width="960" height="128" role="img" aria-labelledby="title desc">
+<title id="title">Christian Deluca — Copenhagen, Denmark</title>
+<desc id="desc">Closing sheet with the CD monogram, name and location. Drawing set of 3 sheets; all figures on the profile are conceptual and generated from code.</desc>
+<style>
+.bg{fill:#F7F5F0}.pn{fill:#EFECE5}.bgt{fill:#F7F5F0}
+.ln{fill:none;stroke:#DCD7CC;stroke-width:1}.ln2{fill:none;stroke:#BAB3A6;stroke-width:1}
+.si{fill:none;stroke:#15181D}.ss{fill:none;stroke:#285A86}.sa{fill:none;stroke:#B83C0A}
+.ink{fill:#15181D}.mu{fill:#565C66}.fa{fill:#878C94}.ac{fill:#B83C0A}.sg{fill:#285A86}
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.s{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.k{letter-spacing:.14em}
+.f8{font-size:8.5px}.f9{font-size:9.5px}.f10{font-size:10.5px}.f11{font-size:11.5px}
+.f12{font-size:12.5px}.f14{font-size:14px}.f18{font-size:18px}.f22{font-size:22px}
+.glyph{fill:none;stroke:#15181D;stroke-linejoin:miter;stroke-miterlimit:8}
+.draw{animation:draw 1.2s cubic-bezier(.65,0,.25,1) both}
+@keyframes draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+.rise{animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pulse{animation:pulse 3.2s ease-out infinite;transform-origin:0 0}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(3);opacity:0}}
+.spin{animation:spin 28s linear infinite;transform-origin:0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect class="bg" x="0.5" y="0.5" width="959" height="127" rx="8"/>
+<rect class="ln" x="0.5" y="0.5" width="959" height="127" rx="8"/>
+<path class="ln" d="M40 1V6M40 127V122M80 1V6M80 127V122M120 1V6M120 127V122M160 1V6M160 127V122M200 1V6M200 127V122M240 1V6M240 127V122M280 1V6M280 127V122M320 1V6M320 127V122M360 1V6M360 127V122M400 1V6M400 127V122M440 1V6M440 127V122M480 1V6M480 127V122M520 1V6M520 127V122M560 1V6M560 127V122M600 1V6M600 127V122M640 1V6M640 127V122M680 1V6M680 127V122M720 1V6M720 127V122M760 1V6M760 127V122M800 1V6M800 127V122M840 1V6M840 127V122M880 1V6M880 127V122M920 1V6M920 127V122M1 40H6M959 40H954M1 80H6M959 80H954"/>
+<g transform="translate(40 30) scale(0.8125)"><path class="si" stroke-width="3.2" d="M14 8V56H32A24 24 0 0 0 56 32A24 24 0 0 0 32 8Z"/><g transform="translate(33 32)"><path class="spin si" stroke-width="2.4" d="M8.4 -7.1A11 11 0 1 0 8.4 7.1"/></g><circle class="ac" cx="33" cy="32" r="2.8"/></g>
+<text x="112" y="54" class="s f22 ink">Christian Deluca</text>
+<text x="112" y="78" class="m f10 mu k">COPENHAGEN, DENMARK · 55.6761° N 12.5683° E</text>
+<text x="920" y="54" class="m f10 mu k" text-anchor="end">DRAWING SET · 3 SHEETS · REV 2026.12</text>
+<text x="920" y="78" class="m f10 fa k" text-anchor="end">ALL FIGURES CONCEPTUAL · GENERATED FROM CODE</text>
+<path class="ln" d="M40 104H920M40 104V100M56 104V102M72 104V102M88 104V102M104 104V102M120 104V100M136 104V102M152 104V102M168 104V102M184 104V102M200 104V100M216 104V102M232 104V102M248 104V102M264 104V102M280 104V100M296 104V102M312 104V102M328 104V102M344 104V102M360 104V100M376 104V102M392 104V102M408 104V102M424 104V102M440 104V100M456 104V102M472 104V102M488 104V102M504 104V102M520 104V100M536 104V102M552 104V102M568 104V102M584 104V102M600 104V100M616 104V102M632 104V102M648 104V102M664 104V102M680 104V100M696 104V102M712 104V102M728 104V102M744 104V102M760 104V100M776 104V102M792 104V102M808 104V102M824 104V102M840 104V100M856 104V102M872 104V102M888 104V102M904 104V102M920 104V100"/>
+</svg>

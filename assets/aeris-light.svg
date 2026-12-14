@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 556" width="960" height="556" role="img" aria-labelledby="title desc">
+<title id="title">AERIS — industrial drone perception (conceptual sheet, not model output)</title>
+<desc id="desc">Sheet 02. A line drawing of an offshore wind turbine seen from a drone camera, rotor locked. A scan line passes over the frame and conceptual detection boxes appear for the nacelle, a blade, the tower and a surface-anomaly candidate. Beside it, the planned perception pipeline: frame input, OpenCV preprocessing, YOLO detection in PyTorch, tracking and inspection reporting. Illustration only, not model output. Status: in development.</desc>
+<style>
+.bg{fill:#F7F5F0}.pn{fill:#EFECE5}.bgt{fill:#F7F5F0}
+.ln{fill:none;stroke:#DCD7CC;stroke-width:1}.ln2{fill:none;stroke:#BAB3A6;stroke-width:1}
+.si{fill:none;stroke:#15181D}.ss{fill:none;stroke:#285A86}.sa{fill:none;stroke:#B83C0A}
+.ink{fill:#15181D}.mu{fill:#565C66}.fa{fill:#878C94}.ac{fill:#B83C0A}.sg{fill:#285A86}
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.s{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.k{letter-spacing:.14em}
+.f8{font-size:8.5px}.f9{font-size:9.5px}.f10{font-size:10.5px}.f11{font-size:11.5px}
+.f12{font-size:12.5px}.f14{font-size:14px}.f18{font-size:18px}.f22{font-size:22px}
+.glyph{fill:none;stroke:#15181D;stroke-linejoin:miter;stroke-miterlimit:8}
+.draw{animation:draw 1.2s cubic-bezier(.65,0,.25,1) both}
+@keyframes draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+.rise{animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pulse{animation:pulse 3.2s ease-out infinite;transform-origin:0 0}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(3);opacity:0}}
+.spin{animation:spin 28s linear infinite;transform-origin:0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.d0{animation:d0 12s linear infinite}@keyframes d0{0%,17.5%{opacity:0}19.5%,86%{opacity:1}92%,100%{opacity:0}}.d1{animation:d1 12s linear infinite}@keyframes d1{0%,18.6%{opacity:0}20.6%,86%{opacity:1}92%,100%{opacity:0}}.d2{animation:d2 12s linear infinite}@keyframes d2{0%,20.5%{opacity:0}22.5%,86%{opacity:1}92%,100%{opacity:0}}.d3{animation:d3 12s linear infinite}@keyframes d3{0%,23.7%{opacity:0}25.7%,86%{opacity:1}92%,100%{opacity:0}}.scan{animation:scan 12s linear infinite}@keyframes scan{0%{transform:translateY(0);opacity:0}2%{opacity:1}40%{transform:translateY(330px);opacity:1}42%,100%{transform:translateY(330px);opacity:0}}.hover{animation:hover 9s ease-in-out infinite alternate}@keyframes hover{from{transform:translate(0,0)}to{transform:translate(-3px,2px)}}.hl{animation:hl 12s ease-in-out infinite}@keyframes hl{0%,5%{transform:translateY(0);opacity:1}7%,13%{transform:translateY(69px)}15%,43%{transform:translateY(138px)}45%,69%{transform:translateY(207px)}71%,90%{transform:translateY(276px);opacity:1}93%{transform:translateY(276px);opacity:0}94%{transform:translateY(0);opacity:0}98%,100%{transform:translateY(0);opacity:1}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect class="bg" x="0.5" y="0.5" width="959" height="555" rx="8"/>
+<rect class="ln" x="0.5" y="0.5" width="959" height="555" rx="8"/>
+<path class="ln" d="M40 1V6M40 555V550M80 1V6M80 555V550M120 1V6M120 555V550M160 1V6M160 555V550M200 1V6M200 555V550M240 1V6M240 555V550M280 1V6M280 555V550M320 1V6M320 555V550M360 1V6M360 555V550M400 1V6M400 555V550M440 1V6M440 555V550M480 1V6M480 555V550M520 1V6M520 555V550M560 1V6M560 555V550M600 1V6M600 555V550M640 1V6M640 555V550M680 1V6M680 555V550M720 1V6M720 555V550M760 1V6M760 555V550M800 1V6M800 555V550M840 1V6M840 555V550M880 1V6M880 555V550M920 1V6M920 555V550M1 40H6M959 40H954M1 80H6M959 80H954M1 120H6M959 120H954M1 160H6M959 160H954M1 200H6M959 200H954M1 240H6M959 240H954M1 280H6M959 280H954M1 320H6M959 320H954M1 360H6M959 360H954M1 400H6M959 400H954M1 440H6M959 440H954M1 480H6M959 480H954"/>
+<text x="40" y="40" class="m f10 mu k">SHEET 02 / 03 · PERSONAL PROJECT</text>
+<g transform="translate(778 36.5)"><circle r="3" class="pulse sa" vector-effect="non-scaling-stroke" style="animation-delay:0.0s"/><circle r="3" class="ac"/></g>
+<text x="790" y="40" class="m f10 ink k">ACTIVE DEVELOPMENT</text>
+<path class="glyph draw" d="M 40 100 V 72.8 A 12.8 12.8 0 0 1 65.6 72.8 V 100 M 40 84.8 H 65.6" pathLength="1" stroke-width="2.4" style="animation-delay:0.10s"/>
+<path class="glyph draw" d="M 98.4 60 H 74.4 V 100 H 98.4 M 74.4 80 H 93.6" pathLength="1" stroke-width="2.4" style="animation-delay:0.16s"/>
+<path class="glyph draw" d="M 107.2 100 V 60 H 121.6 A 10 10 0 0 1 121.6 80 H 107.2 M 120.8 80 L 132.8 100" pathLength="1" stroke-width="2.4" style="animation-delay:0.22s"/>
+<path class="glyph draw" d="M 141.6 60 V 100" pathLength="1" stroke-width="2.4" style="animation-delay:0.28s"/>
+<path class="glyph draw" d="M 176 60 H 160.4 A 10 10 0 0 0 160.4 80 H 166 A 10 10 0 0 1 166 100 H 150.4" pathLength="1" stroke-width="2.4" style="animation-delay:0.34s"/>
+<text x="206" y="82" class="s f18 ink">Industrial drone perception</text>
+<text x="206" y="102" class="m f10 mu">frames → preprocess → detect → track → report</text>
+<path class="ln" d="M40 122H920"/>
+<defs><clipPath id="vp"><rect x="40" y="140" width="600" height="330"/></clipPath><linearGradient id="trail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#285A86" stop-opacity="0"/><stop offset="1" stop-color="#285A86" stop-opacity=".16"/></linearGradient></defs>
+<rect class="pn" x="40" y="140" width="600" height="330"/>
+<g clip-path="url(#vp)"><g class="hover"><path class="ln" stroke-dasharray="4 10" stroke-dashoffset="19" d="M40 342.8H640"/><path class="ln" stroke-dasharray="5 14" stroke-dashoffset="8" d="M40 349.2H640"/><path class="ln" stroke-dasharray="6 18" stroke-dashoffset="23" d="M40 358.3H640"/><path class="ln" stroke-dasharray="8 22" stroke-dashoffset="11" d="M40 369.9H640"/><path class="ln" stroke-dasharray="10 26" stroke-dashoffset="25" d="M40 383.7H640"/><path class="ln" stroke-dasharray="11 30" stroke-dashoffset="22" d="M40 399.5H640"/><path class="ln" stroke-dasharray="12 34" stroke-dashoffset="30" d="M40 417.4H640"/><path class="ln" stroke-dasharray="14 38" stroke-dashoffset="26" d="M40 437.1H640"/><path class="ln" stroke-dasharray="16 42" stroke-dashoffset="23" d="M40 458.6H640"/><path class="ln2" d="M40 340H640"/><path class="ln2" d="M104 341L104 298M104 298L110.7 272.9M104 298L122.4 316.4M104 298L78.9 304.7"/><path class="ln2" d="M172 341L172 311M172 311L168.9 293.3M172 311L188.9 317.2M172 311L158.2 322.6"/><path class="ln2" d="M560 341L560 306M560 306L570.5 287.8M560 306L570.5 324.2M560 306L539 306"/><path class="bg" d="M336.5 313L343.5 313L346 428L334 428Z"/><path class="si" stroke-width="1.2" d="M336.5 313L343.5 313L346 428L334 428Z"/><path class="ln2" d="M336 320H344M336 352H344M336 384H344"/><rect class="bg" x="332" y="428" width="16" height="18"/><rect class="si" stroke-width="1.2" x="332" y="428" width="16" height="18"/><path class="si" stroke-width="1.2" d="M326 428H354"/><path class="ln2" d="M318 449H328M352 449H364"/><rect class="bg" x="336" y="298" width="44" height="14"/><rect class="si" stroke-width="1.2" x="336" y="298" width="44" height="14"/><path class="bg" d="M343.5 297.2L344.5 281.6L344 259.5L343.2 233.5L342.3 207.5L341.4 185.4L340.6 175L339.4 175L338 185.4L336.6 207.5L335.2 233.5L333.8 259.5L333 281.6L336.5 297.2Z"/><path class="si" stroke-width="1.2" stroke-linejoin="round" d="M343.5 297.2L344.5 281.6L344 259.5L343.2 233.5L342.3 207.5L341.4 185.4L340.6 175L339.4 175L338 185.4L336.6 207.5L335.2 233.5L333.8 259.5L333 281.6L336.5 297.2Z"/><path class="bg" d="M345 311.9L358 320.6L377.4 331.2L400.3 343.5L423.3 355.7L442.9 366L452.3 370.5L452.9 369.5L444.6 363.1L426.1 350.8L404.3 336.6L382.5 322.4L363.8 310.6L348.5 305.9Z"/><path class="si" stroke-width="1.2" stroke-linejoin="round" d="M345 311.9L358 320.6L377.4 331.2L400.3 343.5L423.3 355.7L442.9 366L452.3 370.5L452.9 369.5L444.6 363.1L426.1 350.8L404.3 336.6L382.5 322.4L363.8 310.6L348.5 305.9Z"/><path class="bg" d="M331.5 305.9L317.5 312.8L298.6 324.3L276.5 338L254.4 351.8L235.7 363.6L227.1 369.5L227.7 370.5L237.4 366.5L257.3 356.7L280.5 344.9L303.7 333.1L323.2 322.8L335 311.9Z"/><path class="si" stroke-width="1.2" stroke-linejoin="round" d="M331.5 305.9L317.5 312.8L298.6 324.3L276.5 338L254.4 351.8L235.7 363.6L227.1 369.5L227.7 370.5L237.4 366.5L257.3 356.7L280.5 344.9L303.7 333.1L323.2 322.8L335 311.9Z"/><circle class="bg" cx="340" cy="305" r="6.5"/><circle class="si" stroke-width="1.2" cx="340" cy="305" r="6.5"/><path class="si" stroke-width=".9" d="M256.9 352.3l3 -1.6M259.4 353.8l2.4 -1.2"/><g class="d0"><rect class="ss" opacity=".4" x="329" y="293" width="57" height="24"/><path class="ss" stroke-width="1.6" d="M329 300V293H336M379 293H386V300M386 310V317H379M336 317H329V310"/><rect class="sg" x="386" y="293" width="47.8" height="13"/><text x="391" y="302.5" class="m f8 bgt">nacelle</text></g><g class="d1"><rect class="ss" opacity=".4" x="353" y="301.9" width="104.9" height="73.7"/><path class="ss" stroke-width="1.6" d="M353 308.9V301.9H360M450.9 301.9H457.9V308.9M457.9 368.5V375.5H450.9M360 375.5H353V368.5"/><rect class="sg" x="420.9" y="375.5" width="37" height="13"/><text x="425.9" y="385" class="m f8 bgt">blade</text></g><g class="d2"><rect class="ss" opacity=".4" x="329" y="317" width="22" height="133"/><path class="ss" stroke-width="1.6" d="M329 324V317H336M344 317H351V324M351 443V450H344M336 450H329V443"/><rect class="sg" x="329" y="450" width="37" height="13"/><text x="334" y="459.5" class="m f8 bgt">tower</text></g><g class="d3"><rect class="sa" opacity=".4" x="249.9" y="343.8" width="18" height="16"/><path class="sa" stroke-width="1.6" d="M249.9 350.8V343.8H256.9M260.9 343.8H267.9V350.8M267.9 352.8V359.8H260.9M256.9 359.8H249.9V352.8"/><rect class="ac" x="249.9" y="359.8" width="58.6" height="13"/><text x="254.9" y="369.3" class="m f8 bgt">candidate</text></g><g transform="translate(258.9 351.8)"><circle class="pulse sa" r="3" vector-effect="non-scaling-stroke"/></g></g><g class="scan" opacity="0"><rect x="40" y="96" width="600" height="44" fill="url(#trail)"/><rect class="sg" x="40" y="140" width="600" height="1"/></g></g>
+<path class="si" stroke-width="1.2" d="M50 168V150H68M612 150H630V168M630 442V460H612M68 460H50V442M320 292V285H327M320 318V325H327M360 292V285H353M360 318V325H353"/>
+<path class="ln2" d="M40 170H44M40 180H44M40 190H47M40 200H44M40 210H44M40 220H44M40 230H44M40 240H47M40 250H44M40 260H44M40 270H44M40 280H44M40 290H47M40 300H44M40 310H44M40 320H44M40 330H44M40 340H47M40 350H44M40 360H44M40 370H44M40 380H44M40 390H47M40 400H44M40 410H44M40 420H44M40 430H44M40 440H47"/>
+<text x="74" y="166" class="m f9 ink k">CAM-0 · CONCEPT VIEW</text>
+<text x="606" y="166" class="m f9 ac k" text-anchor="end">ILLUSTRATION · NOT MODEL OUTPUT</text>
+<text x="74" y="454" class="m f8 mu k">SCENE: OFFSHORE TURBINE, ROTOR LOCKED</text>
+<rect class="ln" x="40.5" y="140.5" width="599" height="329"/>
+<rect class="ln2" x="660.5" y="140.5" width="259" height="53"/>
+<text x="676" y="163" class="m f9 fa">01</text>
+<text x="700" y="163" class="m f11 ink k">FRAME</text>
+<text x="700" y="181" class="s f11 mu">image &amp; video input</text>
+<path class="ln2" d="M686 194V209M683 205L686 209L689 205"/>
+<rect class="ln2" x="660.5" y="209.5" width="259" height="53"/>
+<text x="676" y="232" class="m f9 fa">02</text>
+<text x="700" y="232" class="m f11 ink k">PREPROCESS</text>
+<text x="700" y="250" class="s f11 mu">OpenCV</text>
+<path class="ln2" d="M686 263V278M683 274L686 278L689 274"/>
+<rect class="ln2" x="660.5" y="278.5" width="259" height="53"/>
+<text x="676" y="301" class="m f9 fa">03</text>
+<text x="700" y="301" class="m f11 ink k">DETECT</text>
+<text x="700" y="319" class="s f11 mu">YOLO · PyTorch</text>
+<path class="ln2" d="M686 332V347M683 343L686 347L689 343"/>
+<rect class="ln2" x="660.5" y="347.5" width="259" height="53"/>
+<text x="676" y="370" class="m f9 fa">04</text>
+<text x="700" y="370" class="m f11 ink k">TRACK</text>
+<text x="700" y="388" class="s f11 mu">identity across frames</text>
+<path class="ln2" d="M686 401V416M683 412L686 416L689 412"/>
+<rect class="ln2" x="660.5" y="416.5" width="259" height="53"/>
+<text x="676" y="439" class="m f9 fa">05</text>
+<text x="700" y="439" class="m f11 ink k">REPORT</text>
+<text x="700" y="457" class="s f11 mu">inspection findings</text>
+<g class="hl"><rect class="si" stroke-width="1.3" x="660.5" y="140.5" width="259" height="53"/><rect class="sg" x="660" y="140" width="3" height="54"/></g>
+<rect class="ln" x="40.5" y="486.5" width="879" height="50"/>
+<text x="52" y="504" class="m f8 fa k">PROJECT</text>
+<text x="52" y="523" class="m f10 ink">AERIS</text>
+<path class="ln" d="M139.6 486V536"/>
+<text x="151.6" y="504" class="m f8 fa k">SCOPE</text>
+<text x="151.6" y="523" class="m f10 ink">perception for industrial inspection</text>
+<path class="ln" d="M405.3 486V536"/>
+<text x="417.3" y="504" class="m f8 fa k">SCENE</text>
+<text x="417.3" y="523" class="m f10 ac">conceptual · not model output</text>
+<path class="ln" d="M626.7 486V536"/>
+<text x="638.7" y="504" class="m f8 fa k">SCALE</text>
+<text x="638.7" y="523" class="m f10 ink">NTS</text>
+<path class="ln" d="M693.1 486V536"/>
+<text x="705.1" y="504" class="m f8 fa k">STATUS</text>
+<text x="705.1" y="523" class="m f10 ink">in development</text>
+<path class="ln" d="M831.4 486V536"/>
+<text x="843.4" y="504" class="m f8 fa k">REV</text>
+<text x="843.4" y="523" class="m f10 ink">2026.12</text>
+</svg>

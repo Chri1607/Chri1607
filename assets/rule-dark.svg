@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 20" width="960" height="20" role="img" aria-labelledby="title desc">
+<title id="title">Section rule</title>
+<desc id="desc">Thin divider with measurement ticks.</desc>
+<style>
+.bg{fill:#0B0E13}.pn{fill:#0F131A}.bgt{fill:#0B0E13}
+.ln{fill:none;stroke:#232A35;stroke-width:1}.ln2{fill:none;stroke:#3A4350;stroke-width:1}
+.si{fill:none;stroke:#ECE9E2}.ss{fill:none;stroke:#9CC6E6}.sa{fill:none;stroke:#FF5C1F}
+.ink{fill:#ECE9E2}.mu{fill:#959CA7}.fa{fill:#5E6672}.ac{fill:#FF5C1F}.sg{fill:#9CC6E6}
+.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.s{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.k{letter-spacing:.14em}
+.f8{font-size:8.5px}.f9{font-size:9.5px}.f10{font-size:10.5px}.f11{font-size:11.5px}
+.f12{font-size:12.5px}.f14{font-size:14px}.f18{font-size:18px}.f22{font-size:22px}
+.glyph{fill:none;stroke:#ECE9E2;stroke-linejoin:miter;stroke-miterlimit:8}
+.draw{animation:draw 1.2s cubic-bezier(.65,0,.25,1) both}
+@keyframes draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+.rise{animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pulse{animation:pulse 3.2s ease-out infinite;transform-origin:0 0}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(3);opacity:0}}
+.spin{animation:spin 28s linear infinite;transform-origin:0 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<path class="ln2" d="M0 10H960"/>
+<path class="ln" d="M16 10V7M32 10V7M48 10V7M64 10V7M80 10V7M96 10V7M112 10V7M128 10V7M144 10V7M160 10V5M176 10V7M192 10V7M208 10V7M224 10V7M240 10V7M256 10V7M272 10V7M288 10V7M304 10V7M320 10V5M336 10V7M352 10V7M368 10V7M384 10V7M400 10V7M416 10V7M432 10V7M448 10V7M464 10V7M480 10V5M496 10V7M512 10V7M528 10V7M544 10V7M560 10V7M576 10V7M592 10V7M608 10V7M624 10V7M640 10V5M656 10V7M672 10V7M688 10V7M704 10V7M720 10V7M736 10V7M752 10V7M768 10V7M784 10V7M800 10V5M816 10V7M832 10V7M848 10V7M864 10V7M880 10V7M896 10V7M912 10V7M928 10V7M944 10V7"/>
+<rect class="ink" x="0" y="7" width="6" height="6"/>
+</svg>
